@@ -1,0 +1,8 @@
+{
+  "name": "Minha Carteira",
+  "short_name": "Carteira",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#172c49"
+}

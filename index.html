@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172c49"><link rel="manifest" href="manifest.webmanifest"><title>Minha Carteira</title>
+<style>
+:root{--navy:#172c49;--ink:#182437;--muted:#687789;--line:#e5eaf0;--bg:#f5f7fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:560px;margin:auto;padding:20px 16px 36px}header{background:var(--navy);color:white;border-radius:22px;padding:24px;margin:8px 0 20px}header small{letter-spacing:.1em;font-size:10px;opacity:.8}h1{font-size:27px;margin:10px 0 5px}header p{margin:0;color:#d8e2ef;font-size:14px}.intro{color:var(--muted);font-size:13px;line-height:1.5}.list{display:grid;gap:12px;margin-top:20px}.item{display:flex;align-items:center;gap:14px;background:white;border:1px solid var(--line);border-radius:17px;padding:16px;text-align:left;width:100%;color:inherit}.ico{width:44px;height:44px;border-radius:13px;background:#edf2f7;display:grid;place-items:center;color:var(--navy);font-size:22px}.item strong{display:block;font-size:15px}.item small{display:block;color:var(--muted);margin-top:4px}.arrow{margin-left:auto;color:var(--muted);font-size:20px}.screen{display:none}.screen.active{display:block}.back{border:0;background:transparent;color:var(--navy);font-size:15px;padding:10px 0}.empty{background:white;border:1px dashed #cbd5e1;border-radius:18px;padding:28px 18px;text-align:center;margin-top:18px}.empty .big{font-size:32px}.empty p{font-size:13px;color:var(--muted);line-height:1.5}.pill{display:inline-block;background:#edf2f7;color:var(--navy);padding:8px 12px;border-radius:10px;font-size:12px;font-weight:600}footer{font-size:11px;color:var(--muted);line-height:1.5;margin-top:24px}
+</style></head><body><main>
+<header><small>ARQUIVO PESSOAL</small><h1>Minha Carteira</h1><p>Seus documentos organizados em um só lugar.</p></header>
+<section id="home" class="screen active"><p class="intro">Escolha uma categoria para visualizar sua área. Esta versão é apenas visual: ainda não recebe nem armazena arquivos.</p><div class="list">
+<button class="item" data-open="cnh"><span class="ico">▣</span><span><strong>CNH</strong><small>Carteira Nacional de Habilitação</small></span><span class="arrow">›</span></button>
+<button class="item" data-open="identidade"><span class="ico">▤</span><span><strong>Identidade</strong><small>RG ou CIN</small></span><span class="arrow">›</span></button>
+<button class="item" data-open="cpf"><span class="ico">▧</span><span><strong>CPF</strong><small>Cadastro de Pessoa Física</small></span><span class="arrow">›</span></button>
+<button class="item" data-open="sus"><span class="ico">✚</span><span><strong>Cartão do SUS</strong><small>Cartão Nacional de Saúde</small></span><span class="arrow">›</span></button>
+</div></section>
+<section id="detail" class="screen"><button class="back" id="back">‹ Voltar</button><h2 id="heading">Documento</h2><div class="empty"><div class="big">▤</div><h3>Nenhum arquivo adicionado</h3><p>Esta área está vazia. A inclusão e a proteção de documentos serão implementadas depois que a segurança estiver pronta.</p><span class="pill">Armazenamento desativado</span></div></section>
+<footer>Protótipo visual. Não insira documentos reais. Esta versão não armazena arquivos, não autentica documentos e não substitui documentos oficiais.</footer>
+</main><script>
+const names={cnh:"CNH",identidade:"Identidade",cpf:"CPF",sus:"Cartão do SUS"};
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active")}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("heading").textContent=names[b.dataset.open];show("detail")}));
+document.getElementById("back").addEventListener("click",()=>show("home"));
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+</script></body></html>
